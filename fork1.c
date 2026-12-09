@@ -7,7 +7,7 @@
 
 int main(void){
     pid_t pid;
-    int rv;
+    int retur_val;
 
     switch(pid = fork()){
         case -1:
@@ -20,17 +20,17 @@ int main(void){
             printf("CHILD: My parent's PID: %d\n", getppid());
             printf("CHILD: Enter my exit status: ");
 
-            scanf("%d", &rv);
+            scanf("%d", &retur_val);
             printf("CHILD: I'm outta here!\n");
-            exit(rv);
+            exit(retur_val);
 
         default:
             printf("PARENT: this parent process!\n");
             printf("PARENT: My PID's %d\n", getpid());
             printf("PARENT: My child's PID is %d\n", pid);
             printf("PARENT: Now, I'm waiting for my child to exit...\n");
-            wait(&rv);
-            printf("PARENT: My child's exit status is %d\n", WEXITSTATUS(rv));
+            wait(&retur_val);
+            printf("PARENT: My child's exit status is %d\n", WEXITSTATUS(retur_val));
             printf("PARENT: I'm outta here!\n");
     }
     return 0;
