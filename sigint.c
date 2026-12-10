@@ -25,7 +25,7 @@ int main(){
     if(fgets(str, sizeof str, stdin) == NULL){
         perror("fgets");
     }else{
-        printf("You entered: %s\n");
+        printf("You entered: %s\n",str);
     }
     return 0;
 }
