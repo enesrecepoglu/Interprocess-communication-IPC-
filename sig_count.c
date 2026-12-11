@@ -23,7 +23,7 @@ void increment(void){
     if(count == next_count){
         puts("Everything is well.\n");
     }else{
-        printf("%d != %d! ERROR DOES NOT COMPUTE!\n", 
+        printf("%d != %d, RACE CONDITION HAPPENED!\n", 
                                     count, next_count);
     }
 }
@@ -51,6 +51,8 @@ int main(){
             SIGUSR1, so count will be assigned to 123.
         */
         kill(getppid(), SIGUSR1);
+        // Count's value is still 0 in child process
+        printf("Count value %d from child process.\n",count);
     }else{
         increment();
     }
